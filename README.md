@@ -74,6 +74,25 @@ the Python standard library plus these system packages (no `pip` needed):
 apt install python3-gi python3-cairo gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1
 ```
 
+### Installing on another machine
+
+`./build_dist.sh` builds the Flatpak into a single-file bundle and assembles
+a self-contained `dist/` folder: the bundle, the host scripts (`tray.py`,
+`markers.py`, `pause.py`), the `systemd/` files and an `install.sh` (generated
+from `dist_install.sh`). Copy `dist/` to the target machine and run:
+
+```
+./install.sh
+```
+
+It installs any missing apt packages (`flatpak`, `python3-gi`,
+`python3-cairo`, `gir1.2-gtk-3.0`, `gir1.2-ayatanaappindicator3-0.1`) via
+`sudo apt-get`, adds Flathub, installs the `org.gnome.Platform` runtime and
+the bundle, copies the host scripts to `~/.local/lib/timetracker/`, and
+enables the timer, the marker service and the tray autostart. The target
+needs neither `flatpak-builder` nor the SDK, and the `dist/` folder can be
+deleted afterwards. Re-run `./build_dist.sh` after any code change.
+
 The first run downloads the `org.gnome.Platform`/`org.gnome.Sdk`
 runtime (//50) from Flathub if not already present — a few hundred MB.
 
