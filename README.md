@@ -4,7 +4,7 @@ Captures a desktop screenshot every 7.5 minutes for manual time-tracking review.
 
 - `screenshot.py` — captures one screenshot via the XDG Desktop Portal (GNOME's
   direct Shell D-Bus screenshot API is locked down since GNOME 50) and saves it
-  to `~/.local/share/timetracker/screenshots/YYYY-MM-DD/HH-MM-SS.png`. Skips
+  to `~/.local/share/timetracker/screenshots/YYYY-MM-DD/HH-MM-SS_HOSTNAME.png`. Skips
   capture while the screen is locked or while paused (see below). Two capture
   methods, selected with `--method`:
   - `screenshot` (default) — the Screenshot portal, which on GNOME always
@@ -127,11 +127,12 @@ for that first request, to give the dialog something to attach to. Click Allow
 when it appears. From then on the grant is stored on disk
 (`~/.local/share/flatpak/db/screenshot`) and persists across reboots.
 
-To switch the timer to the other method, append the switch to `ExecStart` in
+The timer unit runs the `screencast` method. To switch it to `screenshot`,
+remove the switch from `ExecStart` in
 `systemd/timetracker-screenshot.service` and re-run `./install.sh`:
 
 ```
-ExecStart=/usr/bin/flatpak run at.it_debug.timetracker --method screencast
+ExecStart=/usr/bin/flatpak run at.it_debug.timetracker
 ```
 
 ## Sandboxing
