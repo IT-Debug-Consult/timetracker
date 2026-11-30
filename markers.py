@@ -27,6 +27,7 @@ calls.
 """
 
 import os
+import socket
 import subprocess
 import sys
 from datetime import datetime
@@ -41,6 +42,7 @@ from gi.repository import Gio, GLib
 import pause
 
 OUTPUT_ROOT = Path.home() / ".local" / "share" / "timetracker" / "screenshots"
+HOSTNAME = socket.gethostname().split(".")[0]
 WIDTH, HEIGHT = 640, 480
 INHIBIT_ARGS = ("sleep", "timetracker", "record a suspend marker screenshot", "delay")
 CAPTURE_UNIT = "timetracker-screenshot.service"
@@ -73,7 +75,7 @@ def write_marker(label: str) -> None:
     ctx.move_to((WIDTH - ext.width) / 2 - ext.x_bearing, HEIGHT - 44)
     ctx.show_text(stamp)
 
-    destination = OUTPUT_ROOT / now.strftime("%Y-%m-%d") / f"{now.strftime('%H-%M-%S')}.png"
+    destination = OUTPUT_ROOT / now.strftime("%Y-%m-%d") / f"{now.strftime('%H-%M-%S')}_{HOSTNAME}.png"
     destination.parent.mkdir(parents=True, exist_ok=True)
     surface.write_to_png(str(destination))
     print(f"{label!r} -> {destination}", flush=True)

@@ -29,6 +29,7 @@ import itertools
 import json
 import os
 import shutil
+import socket
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -44,6 +45,7 @@ from gi.repository import GdkPixbuf, Gio, GLib, Gst
 import pause
 
 OUTPUT_ROOT = Path.home() / ".local" / "share" / "timetracker" / "screenshots"
+HOSTNAME = socket.gethostname().split(".")[0]
 TOKEN_FILE = OUTPUT_ROOT.parent / "screencast-token"
 SCREENS_FILE = OUTPUT_ROOT.parent / "screencast-screens"
 RESPONSE_TIMEOUT_SECONDS = 30
@@ -387,7 +389,7 @@ def main() -> None:
         return
 
     now = datetime.now()
-    destination = OUTPUT_ROOT / now.strftime("%Y-%m-%d") / f"{now.strftime('%H-%M-%S')}.png"
+    destination = OUTPUT_ROOT / now.strftime("%Y-%m-%d") / f"{now.strftime('%H-%M-%S')}_{HOSTNAME}.png"
     destination.parent.mkdir(parents=True, exist_ok=True)
     METHODS[args.method](bus, destination)
     print(destination)
